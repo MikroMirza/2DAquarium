@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Aquarium/Aquarium.vcxproj" Id="1086511c-0122-4860-bb89-6d1da63bb37f" />
+</Solution>

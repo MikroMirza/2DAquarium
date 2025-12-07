@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Quad.h.obj",
+            "outputs": [
+                "C:\\Users\\MikroMirza\\source\\repos\\Aquarium\\Aquarium\\x64\\Debug\\vc145.pdb",
+                "x64\\Debug\\",
+                "C:\\Users\\MikroMirza\\source\\repos\\Aquarium\\Aquarium\\x64\\Debug\\Quad.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "Quad.h",
+                    "source-path": "c:\\users\\mikromirza\\source\\repos\\aquarium\\aquarium\\quad.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

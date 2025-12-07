@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Quad.obj",
+            "outputs": [
+                "x64\\Debug\\Quad.h_C31CC6A86586F47E.ifc.dt.module.json",
+                "x64\\Debug\\Quad.h_C31CC6A86586F47E.ifc.dt.d.json",
+                "x64\\Debug\\Quad.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\MikroMirza\\source\\repos\\Aquarium\\Aquarium\\Quad.h",
+                    "source-path": "c:\\users\\mikromirza\\source\\repos\\aquarium\\aquarium\\quad.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}
