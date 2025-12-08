@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="sand.vert">
+    <None Include="quad.vert">
       <Filter>Source Files</Filter>
     </None>
     <None Include="color.frag">
@@ -27,7 +27,7 @@
     <None Include="packages.config">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="sand.frag">
+    <None Include="quad.frag">
       <Filter>Source Files</Filter>
     </None>
     <None Include="fish.vert">

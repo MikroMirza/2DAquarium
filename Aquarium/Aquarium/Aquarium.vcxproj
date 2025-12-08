@@ -142,8 +142,8 @@
     <None Include="loot.frag" />
     <None Include="loot.vert" />
     <None Include="packages.config" />
-    <None Include="sand.frag" />
-    <None Include="sand.vert" />
+    <None Include="quad.frag" />
+    <None Include="quad.vert" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="bubble.cpp" />

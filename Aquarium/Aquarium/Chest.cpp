@@ -61,7 +61,7 @@ void Chest::fillChest(unsigned int coinTex, unsigned int gemTex) {
 		c.setSize(c.getSize() * frand(0.6f, 1.0f));
 		coins.push_back(c);
 	}
-	gem = Gem(xPos, yPos - 0.03f, gemTex, 0.05f);
+	gem = Gem(xPos, yPos + 0.015f, gemTex, 0.05f);
 }
 
 void Chest::draw(int winW, int winH)
@@ -70,6 +70,7 @@ void Chest::draw(int winW, int winH)
 
 	float scaleX = (size / winW) * 2.0f;
 	float scaleY = (size / winH) * 2.0f;
+
 
 	GLint locX = glGetUniformLocation(shader, "uX");
 	GLint locY = glGetUniformLocation(shader, "uY");
@@ -94,6 +95,6 @@ void Chest::calculateHoleRegion()
 	holeX = xPos;
 	holeY = yPos - size * 0.15f;
 
-	holeWidth = size * 0.6f;
+	holeWidth = size * 0.8f;
 	holeHeight = size * 0.35f;
 }

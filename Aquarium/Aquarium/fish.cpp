@@ -2,6 +2,7 @@
 #include "Util.h"
 #include <GL/glew.h>
 #include "Food.h"
+#include <cstdlib>
 
 Fish::Fish() : x(0), y(0), size(0.2f), facing(RIGHT), VAO(0), VBO(0), EBO(0), texture(0), shader(0) {}
 
@@ -112,15 +113,14 @@ void Fish::grow() {
     for (auto& bubble : bubbles) {
         bubble.grow();
     }
-    if (size < 100.0f) {
-        size *= 1.1f;
+    size *= 1.01f;
+    /*if (size < 100.0f) {
+        size *= 1.01f;
     }
     else {
         size *= 1.01f;
-    }    
+    }*/    
 }
-
-#include <cstdlib>
 
 void Fish::blowBubble(float speed, int windowW, int windowH) {
     float halfWidthNDC = (size / float(windowW)) * 2.0f * 0.5f;

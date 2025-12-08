@@ -41,7 +41,7 @@ const char* pathSand = "res/sand.png";
 const char* pathBackground = "res/background.jpg";
 const char* pathName = "res/ime.png";
 unsigned int quadVAO = 0, quadVBO = 0, quadEBO = 0, quadTexture = 0, quadShader = 0;
-unsigned int algeVAO = 0, algeVBO = 0, algeEBO = 0, algeTexture = 0, algeShader = 0;
+unsigned int algeTexture = 0, algeShader = 0;
 unsigned int clownfishVAO = 0, clownfishVBO = 0, clownfishShader = 0, clownfishEBO = 0;
 unsigned int goldfishVAO = 0, goldfishVBO = 0, goldfishShader = 0, goldfishEBO = 0;
 unsigned int bubbleTexture;
@@ -55,11 +55,10 @@ float borderLeft, borderRight, borderTop, borderBottom;
 float clownX = -0.5f, clownY = 0.0f, clownS = 0.0f;
 float goldX = 0.5f, goldY = 0.0f, goldS = 0.0f;
 std::vector<Food> foods;
-unsigned int foodVAO = 0, foodVBO = 0, foodEBO = 0;
 
 std::vector<Seaweed> seaweeds;
 
-Chest chest; 
+Chest chest;
 unsigned int chestClosedTex = 0;
 unsigned int chestOpenedTex = 0;
 unsigned int chestShader = 0;
@@ -69,12 +68,6 @@ unsigned int coinTex = 0;
 unsigned int gemTex = 0;
 unsigned int lootShader = 0;
 
-void drawQuad(unsigned int shader, float r, float g, float b, float a);
-
-void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
-    glViewport(0, 0, width, height);
-}
-
 float getRandomValue(float min, float max) {
     static std::random_device rd;
     static std::mt19937 gen(rd());
@@ -82,20 +75,34 @@ float getRandomValue(float min, float max) {
     return dist(gen);
 }
 
+float getRandomValueSeaweed(float min, float max) {
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    while (true) {
+        std::uniform_real_distribution<float> dist(min, max);
+        if ((dist(gen) >= -0.2 && dist(gen) <= -0.2) || (dist(gen)<=-0.9 || dist(gen)>=0.9)) continue;
+        return dist(gen);
+    }
+}
+
+void framebuffer_size_callback(GLFWwindow* window, int width, int height)
+{
+    glViewport(0, 0, width, height);
+}
 
 
 void move_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
     float speed = 0.01f;
 
-    if (key == GLFW_KEY_A) clownfish.moveLeft(speed);
-    if (key == GLFW_KEY_D) clownfish.moveRight(speed);
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) clownfish.moveUp(speed * 2);
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) clownfish.moveDown(speed * 2);
+    if (key == GLFW_KEY_A) goldfish.moveLeft(speed);
+    if (key == GLFW_KEY_D) goldfish.moveRight(speed);
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) goldfish.moveUp(speed);
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) goldfish.moveDown(speed);
 
-    if (key == GLFW_KEY_LEFT) goldfish.moveLeft(speed);
-    if (key == GLFW_KEY_RIGHT) goldfish.moveRight(speed);
-    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS) goldfish.moveUp(speed * 2);
-    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS) goldfish.moveDown(speed * 2);
+    if (key == GLFW_KEY_LEFT) clownfish.moveLeft(speed);
+    if (key == GLFW_KEY_RIGHT) clownfish.moveRight(speed);
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS) clownfish.moveUp(speed);
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS) clownfish.moveDown(speed);
 
     if (key == GLFW_KEY_ESCAPE)glfwSetWindowShouldClose(window, true);
 
@@ -242,12 +249,14 @@ int main() {
     GLFWwindow* window = glfwCreateWindow(windowWidth, windowHeight, "Aquarium", NULL, NULL);
 
     if (!window) {
-        std::cerr << "ERROR: glfwCreateWindow failed\n";
         glfwTerminate();
         return -1;
     }
 
+    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+
     glfwSetWindowPos(window, screenWidth - windowWidth, screenHeight - windowHeight - 40);
+    glfwSetWindowSizeLimits(window, windowWidth, windowHeight, GLFW_DONT_CARE, GLFW_DONT_CARE);
 
     GLFWcursor* cursor = loadImageToCursor("res/anchor 32x32.png");
     if (cursor)
@@ -255,7 +264,6 @@ int main() {
 
 
     glfwMakeContextCurrent(window);
-    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     glfwSetKeyCallback(window, move_callback);
 
     GLenum glewStatus = glewInit();
@@ -271,12 +279,12 @@ int main() {
     if (shader == 0) {
         return -1;
     }
-    sandShader = createShader("sand.vert", "sand.frag");
-    nameShader = createShader("sand.vert", "sand.frag");
+    sandShader = createShader("quad.vert", "quad.frag");
+    nameShader = createShader("quad.vert", "quad.frag");
     algeShader = createShader("alge.vert", "alge.frag");
     clownfishShader = createShader("fish.vert", "fish.frag");
     goldfishShader = createShader("fish.vert", "fish.frag");
-    unsigned int backgroundShader = createShader("sand.vert", "sand.frag");
+    unsigned int backgroundShader = createShader("quad.vert", "quad.frag");
     Quad background = Quad(backgroundShader);
     Quad sand = Quad(sandShader);
     Quad name = Quad(nameShader);
@@ -317,15 +325,15 @@ int main() {
     const float sandTopY = -1.0f + 0.8f;
     const float sandBottomY = -1.0f;
 
-    seaweeds.push_back(Seaweed(getRandomValue(borderLeft, borderRight),getRandomValue(sandBottomY + 0.05f, sandTopY - 0.5f),0.3f));
-    seaweeds.push_back(Seaweed(getRandomValue(borderLeft, borderRight),getRandomValue(sandBottomY + 0.05f, sandTopY - 0.5f),0.5f));
+    seaweeds.push_back(Seaweed(getRandomValueSeaweed(borderLeft, borderRight),getRandomValue(sandBottomY + 0.05f, sandTopY - 0.5f),0.3f));
+    seaweeds.push_back(Seaweed(getRandomValueSeaweed(borderLeft, borderRight),getRandomValue(sandBottomY + 0.05f, sandTopY - 0.5f),0.5f));
     Bubble::InitGL(bubbleTexture, bubbleShader);
 
     glfwGetFramebufferSize(window, &w, &h);
     chest.fillChest(coinTex, gemTex);
 
-    clownfish = Fish(-0.5f, 0.0f, clownfishTexture, clownfishShader);
-    goldfish = Fish(0.5f, 0.0f, goldfishTexture, goldfishShader);
+    clownfish = Fish(0.5f, 0.0f, clownfishTexture, clownfishShader);
+    goldfish = Fish(-0.5f, 0.0f, goldfishTexture, goldfishShader);
 
     while (!glfwWindowShouldClose(window)) {
         double frameStart = glfwGetTime();
